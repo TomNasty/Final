@@ -61,7 +61,10 @@ public class HeroStateManager : MonoBehaviour
         Vector3 movement = new Vector3((left + right) * moveSpeed, 0.0f, (forward + back) * moveSpeed);
         Debug.Log(movement);
         rb.AddForce(movement, ForceMode.Force);
-        transform.rotation = Quaternion.LookRotation(movement);
+        if (movement.magnitude > 0.0f)
+        {
+            transform.rotation = Quaternion.LookRotation(movement);
+        }
     }
     public void CollisionFunc(int launchPow, int damage)
     {
