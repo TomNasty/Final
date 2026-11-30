@@ -16,6 +16,7 @@ public class HeroStateManager : MonoBehaviour
     public string attackBtn = "i";
     public string dodgeBtn = "o";
     public string parryBtn = "p";
+    public string debugFuckYouBtn = "l";
     [Header("Movement")]
     public float moveSpeed = 1.0f;
     [Header("Hitboxes")]
@@ -39,6 +40,7 @@ public class HeroStateManager : MonoBehaviour
         //default state
         currentState = idleState;
         currentState.EnterState(this, animator);
+        MusicManager.instance.PlayMusic("Boss");
     }
     /*public void IveBeenHit(Collid collid)
     {
