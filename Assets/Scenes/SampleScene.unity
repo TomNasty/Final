@@ -837,7 +837,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4a7c40f4fffd034aaf858e96eb3debd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroStateManager
-  hp: 20
+  hp: 10
   forwardBtn: w
   leftBtn: a
   backBtn: s
@@ -848,6 +848,7 @@ MonoBehaviour:
   debugFuckYouBtn: l
   moveSpeed: 12.5
   healthBar: {fileID: 353123266}
+  boss: {fileID: 764980811}
 --- !u!4 &845688718 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: afdff5315859e214889917893b21a50e, type: 3}
@@ -1924,6 +1925,6 @@ SceneRoots:
   - {fileID: 1787737805}
   - {fileID: 2067694606}
   - {fileID: 845688714}
-  - {fileID: 1810743237}
   - {fileID: 1395375418}
+  - {fileID: 1810743237}
   - {fileID: 330585546}

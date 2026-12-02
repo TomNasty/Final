@@ -1,0 +1,23 @@
+using UnityEngine;
+// this is dodging attacks. You are generally invulnerable in this state.
+
+public class HeroHealState : HeroBaseState
+{
+    public override void EnterState(HeroStateManager hero, Animator animator)
+    {
+        Debug.Log("heal");
+        animator.Play("Parry");
+    }
+    public override void UpdateState(HeroStateManager hero, Animator animator)
+    {
+        if (animator.GetCurrentAnimatorStateInfo(0).length <= animator.GetCurrentAnimatorStateInfo(0).normalizedTime)
+        {
+            hero.SetCurrentHealth(50);
+            hero.SwitchState(hero.idleState);
+        }
+    }
+    public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
+    {
+
+    }
+}

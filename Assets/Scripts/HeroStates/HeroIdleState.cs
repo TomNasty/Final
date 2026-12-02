@@ -27,6 +27,10 @@ public class HeroIdleState : HeroBaseState
         {
             hero.SwitchState(hero.swimState);
         }
+        else if (Input.GetKey(hero.healBtn))
+        {
+            hero.SwitchState(hero.healState);
+        }
     }
     public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
     {
