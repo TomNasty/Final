@@ -7,7 +7,7 @@ public class HeroStateManager : MonoBehaviour
     Animator animator;
     Rigidbody rb;
 
-    public int hp = 1000;
+    public int hp = 100;
     [Header("Controls")]
     public string forwardBtn = "w";
     public string leftBtn = "a";
@@ -30,6 +30,9 @@ public class HeroStateManager : MonoBehaviour
     public HeroDamagedState damagedState = new HeroDamagedState();
     public HeroParryState parryState = new HeroParryState();
     public HeroGetUpState getUpState = new HeroGetUpState();
+    [Header("UI")]
+    public HealthSlide healthBar;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -51,6 +54,8 @@ public class HeroStateManager : MonoBehaviour
     void Update()
     {
         currentState.UpdateState(this, animator);
+        //remove later
+        healthBar.SetHealth(hp);
     }
 
     public void SwitchState(HeroBaseState state)

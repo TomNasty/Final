@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 91645737}
   - component: {fileID: 91645738}
+  - component: {fileID: 91645739}
   m_Layer: 5
   m_Name: BossBar
   m_TagString: Untagged
@@ -202,12 +203,25 @@ MonoBehaviour:
   m_HandleRect: {fileID: 0}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 1
+  m_MaxValue: 1000
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 1000
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &91645739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91645736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27041abe4f253844ea007fdbcefeb2aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSlide
+  slider: {fileID: 91645738}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -374,6 +388,7 @@ GameObject:
   m_Component:
   - component: {fileID: 353123264}
   - component: {fileID: 353123265}
+  - component: {fileID: 353123266}
   m_Layer: 5
   m_Name: PlayerBar
   m_TagString: Untagged
@@ -447,12 +462,25 @@ MonoBehaviour:
   m_HandleRect: {fileID: 0}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 1
+  m_MaxValue: 100
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 100
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &353123266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 353123263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27041abe4f253844ea007fdbcefeb2aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSlide
+  slider: {fileID: 353123265}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -809,7 +837,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4a7c40f4fffd034aaf858e96eb3debd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroStateManager
-  hp: 1000
+  hp: 20
   forwardBtn: w
   leftBtn: a
   backBtn: s
@@ -819,6 +847,7 @@ MonoBehaviour:
   parryBtn: p
   debugFuckYouBtn: l
   moveSpeed: 12.5
+  healthBar: {fileID: 353123266}
 --- !u!4 &845688718 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: afdff5315859e214889917893b21a50e, type: 3}
@@ -1353,6 +1382,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586ab27ab0705674fbeb6632bcde787c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossDummyScript
+  healthBar: {fileID: 91645739}
   bossHealth: 1000
 --- !u!1 &1425482420
 GameObject:
