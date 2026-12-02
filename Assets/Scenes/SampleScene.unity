@@ -846,6 +846,7 @@ MonoBehaviour:
   dodgeBtn: o
   parryBtn: p
   debugFuckYouBtn: l
+  healBtn: h
   moveSpeed: 12.5
   healthBar: {fileID: 353123266}
   boss: {fileID: 764980811}
@@ -1365,6 +1366,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: add1c6d6e8e5fa24cbb67839f8c21f71, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1395375420}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: add1c6d6e8e5fa24cbb67839f8c21f71, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1395375421}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: add1c6d6e8e5fa24cbb67839f8c21f71, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1395375422}
   m_SourcePrefab: {fileID: 100100000, guid: add1c6d6e8e5fa24cbb67839f8c21f71, type: 3}
 --- !u!1 &1395375419 stripped
 GameObject:
@@ -1385,6 +1392,66 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossDummyScript
   healthBar: {fileID: 91645739}
   bossHealth: 1000
+--- !u!114 &1395375421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395375419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: -8308206347271275626, guid: 135b516f520832a43963e33c220cf821, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 944983030775939317
+  - rid: 944983030775939390
+  m_OriginalGraph: {fileID: -8308206347271275626, guid: 135b516f520832a43963e33c220cf821, type: 2}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 944983030775939317
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 1395375419}
+    - rid: 944983030775939390
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14605280336973174642
+          m_Value1: 13204580416942934911
+        Name: Hero
+        m_Value: {fileID: 845688715}
+--- !u!95 &1395375422
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395375419}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 9cf12d57c9fcc244a81ab55cac70f4f2, type: 3}
+  m_Controller: {fileID: 9100000, guid: 4a3ea051b44bc184985b23c8785f3c7e, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1425482420
 GameObject:
   m_ObjectHideFlags: 0
