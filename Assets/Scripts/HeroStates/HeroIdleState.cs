@@ -31,6 +31,10 @@ public class HeroIdleState : HeroBaseState
         {
             hero.SwitchState(hero.healState);
         }
+        else if (Input.GetKey(hero.debugFuckYouBtn))
+        {
+            hero.RagdollModeOff();
+        }
     }
     public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
     {

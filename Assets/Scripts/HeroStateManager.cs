@@ -4,8 +4,12 @@ using UnityEngine;
 public class HeroStateManager : MonoBehaviour
 {
     //things
+    Collider[] ragdollColliders;
+    Rigidbody[] limbsRB;
     Animator animator;
     Rigidbody rb;
+    public BoxCollider mainCollider;
+    public GameObject heroRig;
 
     public int hp = 100;
     [Header("Controls")]
@@ -44,6 +48,8 @@ public class HeroStateManager : MonoBehaviour
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
+        GetRagdollBits();
+        RagdollModeOff();
         //default state
         currentState = idleState;
         currentState.EnterState(this, animator);
@@ -95,6 +101,49 @@ public class HeroStateManager : MonoBehaviour
             hp = 100;
         }
         healthBar.SetHealth(hp);
+    }
+    //disable ragdoll, enable collider+rb+animator
+    public void RagdollModeOff()
+    {
+        foreach(Collider col in ragdollColliders)
+        {
+            col.enabled = false;
+        }
+        foreach (Rigidbody rigid in limbsRB)
+        {
+            rigid.isKinematic = true;
+        }
+        animator.enabled = true;
+        mainCollider.enabled = true;
+        rb.isKinematic = false;
+    }
+    //disable collider+rb+animator, enable ragdoll
+    public void RagdollModeOn()
+    {
+        animator.enabled = false;
+        foreach (Collider col in ragdollColliders)
+        {
+            col.enabled = true;
+        }
+        foreach (Rigidbody rigid in limbsRB)
+        {
+            rigid.isKinematic = false;
+        }
+        mainCollider.enabled = false;
+        rb.isKinematic = true;
+    }
+    public void GetRagdollBits()
+    {
+        ragdollColliders = heroRig.GetComponentsInChildren<Collider>();
+        limbsRB = heroRig.GetComponentsInChildren<Rigidbody>();
+    }
+    //detect collisions
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "BossHitbox")
+        {
+            RagdollModeOn();
+        }
     }
     public void CollisionFunc(int launchPow, int damage)
     {

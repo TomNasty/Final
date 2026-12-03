@@ -2,9 +2,7 @@
 
 Delete these as they are completed
 MANDATORY
- * Figure out how I wanna do hitboxes
 OPTIONAL
  * Pause Menu
- * Ragdoll
 
 */
