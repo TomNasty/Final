@@ -33,6 +33,7 @@ public class HeroIdleState : HeroBaseState
         }
         else if (Input.GetKey(hero.debugFuckYouBtn))
         {
+            hero.transform.position = new Vector3 (hero.heroFocus.position.x, -0.269f, hero.heroFocus.position.z);
             hero.RagdollModeOff();
         }
     }

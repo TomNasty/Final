@@ -26,6 +26,7 @@ public class HeroStateManager : MonoBehaviour
     public string healBtn = "h";
     [Header("Movement")]
     public float moveSpeed = 1.0f;
+    public float launchSpeed = 50.0f;
     [Header("Hitboxes")]
 
     [Header("States")]
@@ -42,6 +43,7 @@ public class HeroStateManager : MonoBehaviour
     public HealthSlide healthBar;
     [Header("Transforms")]
     public Transform boss;
+    public Transform heroFocus;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -70,6 +72,11 @@ public class HeroStateManager : MonoBehaviour
             currentState.UpdateState(this, animator);
             //remove later
             SetCurrentHealth(0);
+            if (transform.position.y < -2)
+            {
+                RagdollModeOn();
+                SetCurrentHealth(-100);
+            }
         }
         else if (!dead)
         {
@@ -153,6 +160,12 @@ public class HeroStateManager : MonoBehaviour
         {
             RagdollModeOn();
             SetCurrentHealth(-20);
+            Vector3 oppositeOfBoss = -(boss.position.normalized) * launchSpeed;
+            oppositeOfBoss.y = 3.0f;
+            foreach (Rigidbody rigid in limbsRB)
+            {
+                rigid.AddForce(oppositeOfBoss, ForceMode.Impulse);
+            }
         }
     }
     private void Die()

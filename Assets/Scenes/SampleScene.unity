@@ -474,9 +474,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   targets:
-  - {fileID: 845688718}
+  - {fileID: 1039807797}
   - {fileID: 764980811}
-  offset: {x: 0, y: 1.5, z: 0}
+  offset: {x: 0, y: 0, z: 0}
   smoothTime: 0.75
   normalMult: 2
 --- !u!1 &353123263
@@ -1219,7 +1219,10 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: a771370d68644ff42b1ea0332a37c42b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -2198888584636164399, guid: afdff5315859e214889917893b21a50e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1039807797}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: afdff5315859e214889917893b21a50e, type: 3}
       insertIndex: -1
@@ -1346,7 +1349,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeroStateManager
   mainCollider: {fileID: 845688722}
   heroRig: {fileID: 1742296606}
-  hp: 10
+  hp: 100
   forwardBtn: w
   leftBtn: a
   backBtn: s
@@ -1357,13 +1360,10 @@ MonoBehaviour:
   debugFuckYouBtn: l
   healBtn: h
   moveSpeed: 12.5
+  launchSpeed: 10
   healthBar: {fileID: 353123266}
   boss: {fileID: 764980811}
---- !u!4 &845688718 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: afdff5315859e214889917893b21a50e, type: 3}
-  m_PrefabInstance: {fileID: 845688714}
-  m_PrefabAsset: {fileID: 0}
+  heroFocus: {fileID: 1039807797}
 --- !u!54 &845688721
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1513,6 +1513,37 @@ CapsuleCollider:
   m_Height: 0.02715304
   m_Direction: 0
   m_Center: {x: -0.0135764815, y: -6.455214e-11, z: -0.0002707535}
+--- !u!1 &1039807796
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1039807797}
+  m_Layer: 0
+  m_Name: HeroFocus
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1039807797
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039807796}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1742296610}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1071993251 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5868141382473698089, guid: afdff5315859e214889917893b21a50e, type: 3}
@@ -2558,6 +2589,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.012060558, y: 0.030762319, z: 0.021893173}
   m_Center: {x: -0.0062657595, y: 0.010653159, z: -0.0004055351}
+--- !u!4 &1742296610 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2198888584636164399, guid: afdff5315859e214889917893b21a50e, type: 3}
+  m_PrefabInstance: {fileID: 845688714}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1787737801
 GameObject:
   m_ObjectHideFlags: 0
