@@ -28,7 +28,7 @@ public class HeroStateManager : MonoBehaviour
     public float moveSpeed = 1.0f;
     public float launchSpeed = 50.0f;
     [Header("Hitboxes")]
-
+    public GameObject[] heroHitboxes;
     [Header("States")]
     HeroBaseState currentState;//reference to active state
     public HeroIdleState idleState = new HeroIdleState();

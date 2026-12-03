@@ -1361,6 +1361,8 @@ MonoBehaviour:
   healBtn: h
   moveSpeed: 12.5
   launchSpeed: 10
+  heroHitboxes:
+  - {fileID: 6781762128345345331, guid: cd7aa40a2c7b6d04daba28a5f4c4f480, type: 3}
   healthBar: {fileID: 353123266}
   boss: {fileID: 764980811}
   heroFocus: {fileID: 1039807797}
@@ -2038,7 +2040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossDummyScript
   healthBar: {fileID: 91645739}
-  bossHealth: 1000
+  hp: 1000
 --- !u!114 &1395375421
 MonoBehaviour:
   m_ObjectHideFlags: 0
