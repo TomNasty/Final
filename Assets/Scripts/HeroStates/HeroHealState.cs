@@ -7,6 +7,7 @@ public class HeroHealState : HeroBaseState
     {
         Debug.Log("heal");
         animator.Play("Parry");
+        SoundManager.instance.PlaySound2D("H_Heals");
     }
     public override void UpdateState(HeroStateManager hero, Animator animator)
     {

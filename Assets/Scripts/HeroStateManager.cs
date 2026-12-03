@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class HeroStateManager : MonoBehaviour
 {
+    bool dead = false;
     //things
     Collider[] ragdollColliders;
     Rigidbody[] limbsRB;
@@ -10,6 +11,7 @@ public class HeroStateManager : MonoBehaviour
     Rigidbody rb;
     public BoxCollider mainCollider;
     public GameObject heroRig;
+
 
     public int hp = 100;
     [Header("Controls")]
@@ -63,9 +65,16 @@ public class HeroStateManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        currentState.UpdateState(this, animator);
-        //remove later
-        SetCurrentHealth(0);
+        if (hp > 0)
+        {
+            currentState.UpdateState(this, animator);
+            //remove later
+            SetCurrentHealth(0);
+        }
+        else if (!dead)
+        {
+            Die();
+        }
     }
 
     public void SwitchState(HeroBaseState state)
@@ -143,7 +152,13 @@ public class HeroStateManager : MonoBehaviour
         if (collision.gameObject.tag == "BossHitbox")
         {
             RagdollModeOn();
+            SetCurrentHealth(-20);
         }
+    }
+    private void Die()
+    {
+        dead = true;
+        MusicManager.instance.PlayMusic("GameOver");
     }
     public void CollisionFunc(int launchPow, int damage)
     {
