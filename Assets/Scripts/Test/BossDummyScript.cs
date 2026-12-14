@@ -4,6 +4,7 @@ public class BossDummyScript : MonoBehaviour
 {
     public HealthSlide healthBar;
     public int hp = 1000;
+    public Animator animator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,13 +14,35 @@ public class BossDummyScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (hp <= 0)
+        {
+            animator.Play("Defeat");
+        }
+        else if (animator.GetInteger("AnimNum") == 0)
+        {
+            animator.Play("Idle");
+        }
+        else if (animator.GetInteger("AnimNum") == 1)
+        {
+            animator.Play("Walk");
+        } 
+        else if (animator.GetInteger("AnimNum") == 2)
+        {
+            animator.Play("Punch");
+        }
+        else if (animator.GetInteger("AnimNum") == 3)
+        {
+            animator.Play("Heavy");
+        }
+        else if (animator.GetInteger("AnimNum") == 4)
+        {
+            animator.Play("Jump");
+        }
     }
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "HeroHitbox")
         {
-            Debug.Log("heroic");
             SetCurrentHealth(-50);
         }
     }
@@ -34,7 +57,7 @@ public class BossDummyScript : MonoBehaviour
         healthBar.SetHealth(hp);
         if (hp <= 0)
         {
-            gameObject.SetActive(false);
+            //gameObject.SetActive(false);
         }
     }
 }
