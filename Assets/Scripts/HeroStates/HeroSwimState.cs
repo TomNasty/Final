@@ -11,6 +11,7 @@ public class HeroSwimState : HeroBaseState
     {
         Debug.Log("swim");
         animator.Play("Swim");
+        hero.trident.SetActive(false);
     }
     public override void UpdateState(HeroStateManager hero, Animator animator)
     {

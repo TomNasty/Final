@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 // this manages all the states.
 
@@ -11,6 +12,7 @@ public class HeroStateManager : MonoBehaviour
     Rigidbody rb;
     public BoxCollider mainCollider;
     public GameObject heroRig;
+    bool floatAway = false;
 
 
     public int hp = 100;
@@ -41,6 +43,10 @@ public class HeroStateManager : MonoBehaviour
     public HeroHealState healState = new HeroHealState();
     [Header("UI")]
     public HealthSlide healthBar;
+    [Header("Props")]
+    public GameObject trident;
+    public BoxCollider triCollider;
+    public GameObject bubbleFlask;
     [Header("Transforms")]
     public Transform boss;
     public Transform heroFocus;
@@ -54,6 +60,8 @@ public class HeroStateManager : MonoBehaviour
         rb.freezeRotation = true;
         GetRagdollBits();
         RagdollModeOff();
+        bubbleFlask.SetActive(false);
+        triCollider = trident.GetComponent<BoxCollider>();
         //default state
         currentState = idleState;
         currentState.EnterState(this, animator);
@@ -81,6 +89,10 @@ public class HeroStateManager : MonoBehaviour
         else if (!dead)
         {
             Die();
+        } else if (floatAway)
+        {
+            Vector3 deathVector = new Vector3(0f, 0.5f, 0f);
+            limbsRB[3].AddForce(deathVector, ForceMode.Force);
         }
     }
 
@@ -172,6 +184,21 @@ public class HeroStateManager : MonoBehaviour
     {
         dead = true;
         MusicManager.instance.PlayMusic("GameOver");
+        StartCoroutine(DieCoroutine());
+    }
+    IEnumerator DieCoroutine()
+    {
+
+        // Pause execution for 2.5 seconds
+        yield return new WaitForSeconds(2.5f);
+
+        foreach (Rigidbody rigid in limbsRB)
+        {
+            rigid.useGravity = false;
+        }
+        floatAway = true;
+
+
     }
     public void CollisionFunc(int launchPow, int damage)
     {
