@@ -401,6 +401,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 105516dfb3a34cc458261776333db12d, type: 2}
+    - target: {fileID: -5754084199372789682, guid: 4e8b09fc583d48a4488e2cc00e998eae, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8959495331855525458, guid: a37fe3d6e945222469d9abc3115aedf9, type: 3}
     - target: {fileID: 919132149155446097, guid: 4e8b09fc583d48a4488e2cc00e998eae, type: 3}
       propertyPath: m_Name
       value: trident
@@ -14933,7 +14937,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 112
   m_CollisionDetection: 1
 --- !u!1 &1425482420
 GameObject:
@@ -15606,7 +15610,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c4ec0ee0aec963640a1b52b56d70c39e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 0.0108
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c4ec0ee0aec963640a1b52b56d70c39e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -15648,6 +15652,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 48d1372ea530bb648a1e610c781915d7, type: 2}
+    - target: {fileID: -5754084199372789682, guid: c4ec0ee0aec963640a1b52b56d70c39e, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8321685774571456786, guid: 0b65166b729b40241aa590756e2a153b, type: 3}
     - target: {fileID: 919132149155446097, guid: c4ec0ee0aec963640a1b52b56d70c39e, type: 3}
       propertyPath: m_Name
       value: flask
