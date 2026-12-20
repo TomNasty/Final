@@ -13,6 +13,7 @@ public class HeroStateManager : MonoBehaviour
     public BoxCollider mainCollider;
     public GameObject heroRig;
     bool floatAway = false;
+    public int healing = 60;
 
 
     public int hp = 100;
@@ -177,7 +178,7 @@ public class HeroStateManager : MonoBehaviour
     public void CollCode()
     {
         RagdollModeOn();
-        SetCurrentHealth(-30);
+        SetCurrentHealth(-35);
         Vector3 oppositeOfBoss = -(boss.position.normalized) * launchSpeed;
         oppositeOfBoss.y = 3.0f;
         foreach (Rigidbody rigid in limbsRB)

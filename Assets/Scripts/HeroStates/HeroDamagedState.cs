@@ -16,6 +16,5 @@ public class HeroDamagedState : HeroBaseState
     }
     public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
     {
-        hero.SwitchState(hero.damagedState);
     }
 }

@@ -15,7 +15,11 @@ public class HeroHealState : HeroBaseState
     {
         if (animator.GetCurrentAnimatorStateInfo(0).length <= animator.GetCurrentAnimatorStateInfo(0).normalizedTime)
         {
-            hero.SetCurrentHealth(40);
+            hero.SetCurrentHealth(hero.healing);
+            if (hero.healing > 10)
+            {
+                hero.healing -= 5;
+            }
             hero.SwitchState(hero.idleState);
         }
     }

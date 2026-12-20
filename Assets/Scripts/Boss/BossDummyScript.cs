@@ -7,6 +7,7 @@ public class BossDummyScript : MonoBehaviour
     public int hp = 1000;
     public Animator animator;
     public BehaviorGraphAgent bTree;
+    public GameObject hitbox;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -40,6 +41,17 @@ public class BossDummyScript : MonoBehaviour
         else if (animator.GetInteger("AnimNum") == 4)
         {
             animator.Play("Jump");
+        }
+
+
+
+
+        if (animator.GetBool("Hitbox") == false)
+        {
+            hitbox.SetActive(false);
+        } else
+        {
+            hitbox.SetActive(true);
         }
     }
     private void OnTriggerEnter(Collider other)
