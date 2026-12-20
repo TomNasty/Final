@@ -1,3 +1,4 @@
+using Unity.Behavior;
 using UnityEngine;
 
 public class BossDummyScript : MonoBehaviour
@@ -5,6 +6,7 @@ public class BossDummyScript : MonoBehaviour
     public HealthSlide healthBar;
     public int hp = 1000;
     public Animator animator;
+    public BehaviorGraphAgent bTree;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,6 +19,7 @@ public class BossDummyScript : MonoBehaviour
         if (hp <= 0)
         {
             animator.Play("Defeat");
+            bTree.enabled = false;
         }
         else if (animator.GetInteger("AnimNum") == 0)
         {

@@ -15,12 +15,12 @@ public class HeroHealState : HeroBaseState
     {
         if (animator.GetCurrentAnimatorStateInfo(0).length <= animator.GetCurrentAnimatorStateInfo(0).normalizedTime)
         {
-            hero.SetCurrentHealth(50);
+            hero.SetCurrentHealth(40);
             hero.SwitchState(hero.idleState);
         }
     }
     public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
     {
-
+        hero.SwitchState(hero.damagedState);
     }
 }

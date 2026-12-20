@@ -37,12 +37,14 @@ public class HeroSwimState : HeroBaseState
         if (!Input.GetKey(hero.leftBtn) && !Input.GetKey(hero.rightBtn) && !Input.GetKey(hero.forwardBtn) && !Input.GetKey(hero.backBtn))
         {
             hero.SwitchState(hero.idleState);
+        } else if (Input.GetKey(hero.dodgeBtn)){
+            hero.SwitchState(hero.dodgeState);
         }
-        hero.MovePlayer(left, right, forward, back);
+        hero.MovePlayer(left, right, forward, back, hero.moveSpeed);
         
     }
     public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
     {
-
+        hero.SwitchState(hero.damagedState);
     }
 }

@@ -5,14 +5,17 @@ public class HeroDamagedState : HeroBaseState
 {
     public override void EnterState(HeroStateManager hero, Animator animator)
     {
-
+        hero.CollCode();
     }
     public override void UpdateState(HeroStateManager hero, Animator animator)
     {
-
+        if (Input.GetKey(hero.debugFuckYouBtn))
+        {
+            hero.SwitchState(hero.idleState);
+        }
     }
     public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
     {
-
+        hero.SwitchState(hero.damagedState);
     }
 }

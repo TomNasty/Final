@@ -19,10 +19,10 @@ public class HeroIdleState : HeroBaseState
         {
             hero.SwitchState(hero.dodgeState);
         }
-        else if (Input.GetKey(hero.parryBtn))
+        /*else if (Input.GetKey(hero.parryBtn))
         {
             hero.SwitchState(hero.parryState);
-        }
+        }*/
         else if (Input.GetKey(hero.leftBtn) || Input.GetKey(hero.rightBtn) || Input.GetKey(hero.forwardBtn) || Input.GetKey(hero.backBtn))
         {
             hero.SwitchState(hero.swimState);
@@ -41,5 +41,6 @@ public class HeroIdleState : HeroBaseState
     {
         //robot.CollisionFunc(collid.launchPow, collid.damage);
         //hero.SwitchState(hero.hitState);
+        hero.SwitchState(hero.damagedState);
     }
 }

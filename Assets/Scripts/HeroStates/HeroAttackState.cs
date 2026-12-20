@@ -44,6 +44,7 @@ public class HeroAttackState : HeroBaseState
     }
     public override void OnCollisionEnter(HeroStateManager hero, Animator animator)
     {
-
+        hero.triCollider.enabled = false;
+        hero.SwitchState(hero.damagedState);
     }
 }

@@ -27,7 +27,8 @@ public class HeroStateManager : MonoBehaviour
     public string debugFuckYouBtn = "l";
     public string healBtn = "h";
     [Header("Movement")]
-    public float moveSpeed = 1.0f;
+    public float moveSpeed = 12.5f;
+    public float dodgeSpeed = 25f;
     public float launchSpeed = 50.0f;
     [Header("Hitboxes")]
     public GameObject[] heroHitboxes;
@@ -102,7 +103,7 @@ public class HeroStateManager : MonoBehaviour
         state.EnterState(this, animator);
     }
     //movement relative to boss
-    public void MovePlayer(float left, float right, float forward, float back)
+    public void MovePlayer(float left, float right, float forward, float back, float usedSpeed)
     {
         //parallel to boss distance
         Vector3 movementFB = boss.position - this.gameObject.transform.position;
@@ -113,7 +114,7 @@ public class HeroStateManager : MonoBehaviour
         movementLR = Quaternion.Euler(0f, 90f, 0f) * movementLR;//rotate vector 90 degrees
         movementFB.y = 0f;//don't go vertical
         movementLR.y = 0f;//don't go vertical
-        Vector3 totalMovement = ((-movementFB) + (-movementLR)).normalized * moveSpeed;//combine
+        Vector3 totalMovement = ((-movementFB) + (-movementLR)).normalized * usedSpeed;//combine
         rb.AddForce(totalMovement, ForceMode.Force);
         if (totalMovement.magnitude > 0.0f)
         {
@@ -170,14 +171,18 @@ public class HeroStateManager : MonoBehaviour
     {
         if (collision.gameObject.tag == "BossHitbox")
         {
-            RagdollModeOn();
-            SetCurrentHealth(-20);
-            Vector3 oppositeOfBoss = -(boss.position.normalized) * launchSpeed;
-            oppositeOfBoss.y = 3.0f;
-            foreach (Rigidbody rigid in limbsRB)
-            {
-                rigid.AddForce(oppositeOfBoss, ForceMode.Impulse);
-            }
+            currentState.OnCollisionEnter(this, animator);
+        }
+    }
+    public void CollCode()
+    {
+        RagdollModeOn();
+        SetCurrentHealth(-30);
+        Vector3 oppositeOfBoss = -(boss.position.normalized) * launchSpeed;
+        oppositeOfBoss.y = 3.0f;
+        foreach (Rigidbody rigid in limbsRB)
+        {
+            rigid.AddForce(oppositeOfBoss, ForceMode.Impulse);
         }
     }
     private void Die()

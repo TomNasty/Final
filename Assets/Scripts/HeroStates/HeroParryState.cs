@@ -6,6 +6,8 @@ public class HeroParryState : HeroBaseState
     public override void EnterState(HeroStateManager hero, Animator animator)
     {
         Debug.Log("parry");
+        hero.trident.SetActive(true);
+        hero.bubbleFlask.SetActive(false);
         animator.Play("Parry");
     }
     public override void UpdateState(HeroStateManager hero, Animator animator)
