@@ -31,6 +31,7 @@ public class HeroDodgeState : HeroBaseState
         {
             forward = -1.0f;
         }
+        SoundManager.instance.PlaySound2D("H_Swim");
     }
     public override void UpdateState(HeroStateManager hero, Animator animator)
     {

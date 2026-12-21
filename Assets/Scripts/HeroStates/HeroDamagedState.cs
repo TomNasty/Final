@@ -6,6 +6,7 @@ public class HeroDamagedState : HeroBaseState
     public override void EnterState(HeroStateManager hero, Animator animator)
     {
         hero.CollCode();
+        SoundManager.instance.PlaySound2D("P_Hit");
     }
     public override void UpdateState(HeroStateManager hero, Animator animator)
     {

@@ -8,6 +8,7 @@ public class BossDummyScript : MonoBehaviour
     public Animator animator;
     public BehaviorGraphAgent bTree;
     public GameObject hitbox;
+    bool oneShotJump = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,27 +20,35 @@ public class BossDummyScript : MonoBehaviour
     {
         if (hp <= 0)
         {
-            animator.Play("Defeat");
-            bTree.enabled = false;
+            
         }
         else if (animator.GetInteger("AnimNum") == 0)
         {
+            oneShotJump = true;
             animator.Play("Idle");
         }
         else if (animator.GetInteger("AnimNum") == 1)
         {
+            oneShotJump = true;
             animator.Play("Walk");
         } 
         else if (animator.GetInteger("AnimNum") == 2)
         {
+            oneShotJump = true;
             animator.Play("Punch");
         }
         else if (animator.GetInteger("AnimNum") == 3)
         {
+            oneShotJump = true;
             animator.Play("Heavy");
         }
         else if (animator.GetInteger("AnimNum") == 4)
         {
+            if (oneShotJump)
+            {
+                oneShotJump = false;
+                SoundManager.instance.PlaySound2D("B_Charge");
+            }
             animator.Play("Jump");
         }
 
@@ -58,7 +67,7 @@ public class BossDummyScript : MonoBehaviour
     {
         if (other.gameObject.tag == "HeroHitbox")
         {
-            SetCurrentHealth(-50);
+            SetCurrentHealth(-25);
         }
     }
     //set boss current health
@@ -72,7 +81,13 @@ public class BossDummyScript : MonoBehaviour
         healthBar.SetHealth(hp);
         if (hp <= 0)
         {
-            //gameObject.SetActive(false);
+            bTree.enabled = false;
+            animator.Play("Defeat");
+            SoundManager.instance.PlaySound2D("B_Defeat");
+        }
+        else
+        {
+            SoundManager.instance.PlaySound2D("B_Struck");
         }
     }
 }

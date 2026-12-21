@@ -39,7 +39,10 @@ public class MultipleTargetCamera : MonoBehaviour
         //Vector3 newPosition = centerPoint * 2.5f;//targets[0].position - (centerPoint.normalized * 2);
 
 
-
+        if (newPosition.y < 0)
+        {
+            newPosition.y = 0;
+        }
         //smoothing
         transform.position = Vector3.SmoothDamp(transform.position, newPosition, ref velocity, smoothTime);
         //look at boss

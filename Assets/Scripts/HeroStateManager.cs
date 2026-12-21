@@ -52,6 +52,9 @@ public class HeroStateManager : MonoBehaviour
     [Header("Transforms")]
     public Transform boss;
     public Transform heroFocus;
+    //bounds
+    public Vector3 boundsMin = new Vector3(-16f, -50f, -14f);
+    public Vector3 boundsMax = new Vector3(14f, 99f, 36f);
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -81,11 +84,14 @@ public class HeroStateManager : MonoBehaviour
         {
             currentState.UpdateState(this, animator);
             //remove later
-            SetCurrentHealth(0);
-            if (transform.position.y < -2)
+            //SetCurrentHealth(0);
+            if ((transform.position.x < boundsMin.x) /*|| (transform.position.y < boundsMin.y)*/ || (transform.position.z < boundsMin.z))
             {
-                RagdollModeOn();
-                SetCurrentHealth(-100);
+                transform.position = new Vector3(0, 2, 0);
+            }
+            if ((transform.position.x > boundsMax.x) /*|| (transform.position.y > boundsMax.y)*/ || (transform.position.z > boundsMax.z))
+            {
+                transform.position = new Vector3(0, 2, 0);
             }
         }
         else if (!dead)
