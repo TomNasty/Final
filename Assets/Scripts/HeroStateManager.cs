@@ -80,6 +80,10 @@ public class HeroStateManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
         if (hp > 0)
         {
             currentState.UpdateState(this, animator);
